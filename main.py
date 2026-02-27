@@ -19,5 +19,5 @@ async def logReq(request:Request,call_next):
 @app.get("/")
 async def hell():
     for i in range(1,5):
-          print(i)
+          print("number ",i)
     return("jsutjn")
