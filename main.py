@@ -18,4 +18,6 @@ async def logReq(request:Request,call_next):
 
 @app.get("/")
 async def hell():
-    return("mgs:hellow world    ")
+    for i in range(1,5):
+          print(i)
+    return("jsutjn")
