@@ -1,6 +1,9 @@
 from fastapi import FastAPI,Request
+import requests
+import uvicorn
 
 app = FastAPI()
+backendurl="http://127.0.0.1:8000"
 
 @app.middleware("http")
 async def logReq(request:Request,call_next):
@@ -17,7 +20,13 @@ async def logReq(request:Request,call_next):
         
 
 @app.get("/")
-async def hell():
-    for i in range(1,5):
-          print("number ",i)
-    return("jsutjn")
+async def forward():
+      try:
+        response = requests.get(backendurl)
+        res = response.text
+      except Exception as e:
+            print(e)
+      return res
+
+if __name__=="__main__":
+       uvicorn.run("main:app",host="0.0.0.0",port=8001,reload=True)
