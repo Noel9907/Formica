@@ -19,5 +19,5 @@ async def logReq(request:Request,call_next):
 @app.get("/")
 async def hell():
     print("repplied hellow")
-    return "hellow from backend"
+    return "hellow from backed"
 
